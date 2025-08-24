@@ -638,100 +638,21 @@ const HealthReportAnalysis = () => {
 
                 {foodRecommendations ? (
                   <div className="space-y-6">
-                    {/* Food Recommendations by Category */}
-                    {foodRecommendations.recommendations?.map((category, index) => (
-                      <div key={index} className="border border-green-200 rounded-lg p-4 bg-green-50">
-                        <h3 className="text-lg font-semibold text-gray-900 mb-3 capitalize">{category.category} Recommendations</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          {category.foods?.map((food, foodIndex) => (
-                            <div key={foodIndex} className="bg-white rounded-lg p-3 border border-green-100">
-                              <h4 className="font-medium text-gray-900">{food.name}</h4>
-                              <p className="text-sm text-gray-600 mt-1">{food.benefit}</p>
-                              <div className="flex justify-between text-xs text-gray-500 mt-2">
-                                <span>Portion: {food.portion}</span>
-                                <span>Frequency: {food.frequency}</span>
-                              </div>
-                            </div>
-                          ))}
+                    {/* Food Recommendations Display */}
+                    <div className="border border-green-200 rounded-lg p-6 bg-green-50">
+                      <h3 className="text-lg font-semibold text-gray-900 mb-4">Your Personalized Food Recommendations</h3>
+                      <div className="prose prose-green max-w-none">
+                        <div className="whitespace-pre-line text-gray-700 leading-relaxed">
+                          {foodRecommendations}
                         </div>
                       </div>
-                    ))}
-
-                    {/* General Guidelines */}
-                    {foodRecommendations.generalGuidelines?.length > 0 && (
-                      <div className="border border-blue-200 rounded-lg p-4 bg-blue-50">
-                        <h3 className="text-lg font-semibold text-gray-900 mb-3">General Dietary Guidelines</h3>
-                        <ul className="list-disc ml-5 space-y-1">
-                          {foodRecommendations.generalGuidelines.map((guideline, index) => (
-                            <li key={index} className="text-gray-700">{guideline}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    {/* Foods to Limit */}
-                    {foodRecommendations.foodsToLimit?.length > 0 && (
-                      <div className="border border-yellow-200 rounded-lg p-4 bg-yellow-50">
-                        <h3 className="text-lg font-semibold text-gray-900 mb-3">Foods to Limit</h3>
-                        <div className="space-y-2">
-                          {foodRecommendations.foodsToLimit.map((food, index) => (
-                            <div key={index} className="bg-white rounded-lg p-3 border border-yellow-100">
-                              <h4 className="font-medium text-gray-900">{food.name}</h4>
-                              <p className="text-sm text-gray-600 mt-1">{food.reason}</p>
-                              {food.alternative && (
-                                <p className="text-sm text-green-600 mt-1">
-                                  <strong>Alternative:</strong> {food.alternative}
-                                </p>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Supplements */}
-                    {foodRecommendations.supplements?.length > 0 && (
-                      <div className="border border-purple-200 rounded-lg p-4 bg-purple-50">
-                        <h3 className="text-lg font-semibold text-gray-900 mb-3">Supplement Recommendations</h3>
-                        <div className="space-y-2">
-                          {foodRecommendations.supplements.map((supplement, index) => (
-                            <div key={index} className="bg-white rounded-lg p-3 border border-purple-100">
-                              <h4 className="font-medium text-gray-900">{supplement.name}</h4>
-                              <p className="text-sm text-gray-600 mt-1">{supplement.benefit}</p>
-                              <div className="flex justify-between text-xs text-gray-500 mt-2">
-                                <span>Dosage: {supplement.dosage}</span>
-                                {supplement.note && <span className="text-purple-600">{supplement.note}</span>}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
+                    </div>
                   </div>
                 ) : (
                   <div className="text-center py-8">
                     <FaAppleAlt className="mx-auto text-gray-400 text-4xl mb-4" />
                     <h3 className="text-lg font-medium text-gray-900 mb-2">Get Personalized Food Recommendations</h3>
-                    <p className="text-gray-600 mb-4">
-                      Based on your health reports and conditions, we'll provide personalized food recommendations to support your health goals.
-                    </p>
-                    <button
-                      onClick={fetchFoodRecommendations}
-                      disabled={isLoadingFoodRecs}
-                      className="inline-flex items-center space-x-2 px-6 py-3 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      {isLoadingFoodRecs ? (
-                        <>
-                          <FaSpinner className="animate-spin" />
-                          <span>Generating Recommendations...</span>
-                        </>
-                      ) : (
-                        <>
-                          <FaAppleAlt />
-                          <span>Generate Food Recommendations</span>
-                        </>
-                      )}
-                    </button>
+                    <p className="text-gray-500">Click the button above to generate AI-powered food recommendations based on your health conditions</p>
                   </div>
                 )}
               </div>
@@ -783,24 +704,14 @@ const HealthReportAnalysis = () => {
                         </span>
                       </div>
                       <div className="text-sm text-gray-700">
-                        <p className="mb-2"><strong>Summary:</strong> {analysisResults.analysisSummary || 'Analysis completed'}</p>
-                        {analysisResults.findings && analysisResults.findings.length > 0 ? (
-                          <div>
-                            <p className="font-medium mt-2">Key Findings:</p>
-                            <ul className="list-disc ml-5">
-                              {analysisResults.findings.map((finding, i) => (
-                                <li key={i} className={`${
-                                  finding.type === 'warning' ? 'text-yellow-700' :
-                                  finding.type === 'danger' ? 'text-red-700' :
-                                  finding.type === 'success' ? 'text-green-700' : 'text-blue-700'
-                                }`}>
-                                  {finding.title}: {finding.description}
-                                </li>
-                              ))}
-                            </ul>
+                        <p className="mb-2"><strong>Summary:</strong> {analysisResults.message || 'Analysis completed'}</p>
+                        {analysisResults.analysis ? (
+                          <div className="mt-4 p-4 bg-gray-50 rounded-lg">
+                            <p className="font-medium mb-2">AI Analysis:</p>
+                            <div className="text-sm whitespace-pre-line">{analysisResults.analysis}</div>
                           </div>
                         ) : (
-                          <p className="text-green-700">✅ No significant findings - results appear normal</p>
+                          <p className="text-green-700">✅ Analysis completed successfully</p>
                         )}
                       </div>
                     </div>
@@ -859,72 +770,55 @@ const HealthReportAnalysis = () => {
                       <h3 className="text-lg font-semibold text-gray-900 mb-4">Analysis Summary</h3>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div className="bg-white rounded-lg p-4 text-center">
-                          <div className="text-2xl font-bold text-blue-600">{analysisResults.totalReports || 0}</div>
+                          <div className="text-2xl font-bold text-blue-600">{analysisResults.reportsCount || 0}</div>
                           <div className="text-sm text-gray-600">Reports Analyzed</div>
                         </div>
                         <div className="bg-white rounded-lg p-4 text-center">
-                          <div className="text-2xl font-bold text-green-600">{analysisResults.normalMetrics || 0}</div>
-                          <div className="text-sm text-gray-600">Normal Metrics</div>
+                          <div className="text-2xl font-bold text-green-600">{analysisResults.conditionsCount || 0}</div>
+                          <div className="text-sm text-gray-600">Health Conditions</div>
                         </div>
                         <div className="bg-white rounded-lg p-4 text-center">
-                          <div className="text-2xl font-bold text-yellow-600">{analysisResults.attentionNeeded || 0}</div>
-                          <div className="text-sm text-gray-600">Need Attention</div>
+                          <div className="text-2xl font-bold text-yellow-600">{analysisResults.analysis ? 1 : 0}</div>
+                          <div className="text-sm text-gray-600">Analysis Complete</div>
                         </div>
                       </div>
                     </div>
 
                     {/* Key Findings */}
                     <div className="bg-white rounded-xl border border-gray-200 p-6">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-4">Key Findings</h3>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-4">AI Analysis Results</h3>
                       <div className="space-y-4">
-                        {analysisResults.findings?.map((finding, index) => (
-                          <motion.div
-                            key={index}
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.1 }}
-                            className="flex items-start space-x-3 p-4 bg-gray-50 rounded-lg"
-                          >
-                            <div className={`w-2 h-2 rounded-full mt-2 ${
-                              finding.type === 'warning' ? 'bg-yellow-500' :
-                              finding.type === 'danger' ? 'bg-red-500' :
-                              finding.type === 'success' ? 'bg-green-500' : 'bg-blue-500'
-                            }`} />
-                            <div>
-                              <p className="font-medium text-gray-900">{finding.title}</p>
-                              <p className="text-gray-600 text-sm">{finding.description}</p>
+                        {analysisResults.analysis ? (
+                          <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                            <div className="text-sm whitespace-pre-line text-gray-700 leading-relaxed">
+                              {analysisResults.analysis.split('\n').map((line, index) => {
+                                if (line.startsWith('**') && line.endsWith('**')) {
+                                  return <h4 key={index} className="font-semibold text-gray-900 mt-4 mb-2">{line.replace(/\*\*/g, '')}</h4>;
+                                } else if (line.startsWith('- ')) {
+                                  return <li key={index} className="ml-4 text-gray-700">{line.substring(2)}</li>;
+                                } else if (line.trim() === '') {
+                                  return <br key={index} />;
+                                } else {
+                                  return <p key={index} className="text-gray-700">{line}</p>;
+                                }
+                              })}
                             </div>
-                          </motion.div>
-                        ))}
+                          </div>
+                        ) : (
+                          <p className="text-gray-500 text-center py-4">No analysis results available</p>
+                        )}
                       </div>
                     </div>
 
-                    {/* Recommendations */}
-                    <div className="bg-white rounded-xl border border-gray-200 p-6">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-4">AI Recommendations</h3>
-                      <div className="space-y-4">
-                        {analysisResults.recommendations?.map((rec, index) => (
-                          <motion.div
-                            key={index}
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.1 }}
-                            className="flex items-start space-x-3 p-4 bg-blue-50 rounded-lg border border-blue-200"
-                          >
-                            <FaShieldAlt className="text-blue-500 mt-1" />
-                            <div>
-                              <p className="font-medium text-gray-900">{rec.title}</p>
-                              <p className="text-gray-600 text-sm">{rec.description}</p>
-                              {rec.action && (
-                                <button className="mt-2 text-blue-600 hover:text-blue-700 text-sm font-medium">
-                                  {rec.action}
-                                </button>
-                              )}
-                            </div>
-                          </motion.div>
-                        ))}
+                    {/* Food Recommendations from Health Conditions */}
+                    {foodRecommendations && (
+                      <div className="bg-white rounded-xl border border-gray-200 p-6">
+                        <h3 className="text-lg font-semibold text-gray-900 mb-4">Food Recommendations</h3>
+                        <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                          <div className="text-sm whitespace-pre-line text-gray-700">{foodRecommendations}</div>
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 ) : (
                   <div className="text-center py-12">
